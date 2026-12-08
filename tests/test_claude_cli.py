@@ -25,12 +25,16 @@ def test_redact_drops_account_status_lines():
     assert redact(text) == '{"type":"assistant","n":1}\n{"type":"result","credential_expires_at": "REDACTED"}\n'
 
 
-def test_clean_env_drops_parent_session_and_key_variables(monkeypatch):
+def test_clean_env_drops_parent_session_and_key_variables(monkeypatch, tmp_path):
+    fake = tmp_path / "claude"                      # a stand-in CLI, so the test does not need Claude Code installed
+    fake.write_text("#!/bin/sh\n")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path))
     monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
     monkeypatch.setenv("CLAUDECODE", "1")
     env = clean_env("/opt/venv/bin")
     assert set(env) == {"HOME", "USER", "PATH", "TMPDIR"}
-    assert env["PATH"].startswith("/opt/venv/bin:")
+    assert env["PATH"].startswith("/opt/venv/bin:") and env["PATH"].endswith(str(tmp_path))
 
 
 def test_rate_limit_detection():
