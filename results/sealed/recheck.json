@@ -1,0 +1,173 @@
+{
+ "fresh_seeds": [
+  900000,
+  900199
+ ],
+ "n_heldout": 40,
+ "alpha": 0.05,
+ "trials": 5000,
+ "bonferroni_over": 10,
+ "largest_difference_from_audit_json": 0.0,
+ "decisions": [
+  {
+   "iteration": 1,
+   "decision": "accept",
+   "fresh_gain_vs_incumbent": 0.28785979766099906,
+   "fresh_ci": [
+    0.24442316443109166,
+    0.3304889489369279
+   ],
+   "fresh_ci_bonferroni": [
+    0.22342654914112886,
+    0.34942881221949385
+   ],
+   "sd_of_paired_differences": 0.3123229287990939,
+   "accept_rate_at_40_seeds": 0.9936,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0068
+  },
+  {
+   "iteration": 2,
+   "decision": "reject",
+   "fresh_gain_vs_incumbent": 0.032600074239907996,
+   "fresh_ci": [
+    0.014955460695792362,
+    0.053429855387290344
+   ],
+   "fresh_ci_bonferroni": [
+    0.008566434991825321,
+    0.06387999074918328
+   ],
+   "sd_of_paired_differences": 0.14032571654768108,
+   "accept_rate_at_40_seeds": 0.0,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0
+  },
+  {
+   "iteration": 3,
+   "decision": "reject",
+   "fresh_gain_vs_incumbent": 0.03665795417145046,
+   "fresh_ci": [
+    0.0175648648008806,
+    0.05931574704103243
+   ],
+   "fresh_ci_bonferroni": [
+    0.01127352469693336,
+    0.07046876686025265
+   ],
+   "sd_of_paired_differences": 0.1513647280083676,
+   "accept_rate_at_40_seeds": 0.0006,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0
+  },
+  {
+   "iteration": 4,
+   "decision": "reject",
+   "fresh_gain_vs_incumbent": 0.0764390998265164,
+   "fresh_ci": [
+    0.04133921645989418,
+    0.11270154523647821
+   ],
+   "fresh_ci_bonferroni": [
+    0.02763434079016853,
+    0.1293771746569332
+   ],
+   "sd_of_paired_differences": 0.25777045096671286,
+   "accept_rate_at_40_seeds": 0.0612,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0004
+  },
+  {
+   "iteration": 5,
+   "decision": "reject",
+   "fresh_gain_vs_incumbent": 0.07498839608325644,
+   "fresh_ci": [
+    0.0445331854354253,
+    0.10849446156229525
+   ],
+   "fresh_ci_bonferroni": [
+    0.033138525730748075,
+    0.12522601431804248
+   ],
+   "sd_of_paired_differences": 0.2334191163922343,
+   "accept_rate_at_40_seeds": 0.0352,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0002
+  },
+  {
+   "iteration": 6,
+   "decision": "accept",
+   "fresh_gain_vs_incumbent": 0.10272145976724457,
+   "fresh_ci": [
+    0.06563238669747677,
+    0.1424532559265961
+   ],
+   "fresh_ci_bonferroni": [
+    0.051185932717129054,
+    0.15970359374151097
+   ],
+   "sd_of_paired_differences": 0.2801447355849778,
+   "accept_rate_at_40_seeds": 0.1738,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0018
+  },
+  {
+   "iteration": 8,
+   "decision": "reject",
+   "fresh_gain_vs_incumbent": 0.00371887092609178,
+   "fresh_ci": [
+    -0.004462911478471283,
+    0.008589775414049814
+   ],
+   "fresh_ci_bonferroni": [
+    -0.01076660099106319,
+    0.009475122187813729
+   ],
+   "sd_of_paired_differences": 0.050733146095188676,
+   "accept_rate_at_40_seeds": 0.0,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0
+  },
+  {
+   "iteration": 9,
+   "decision": "reject",
+   "fresh_gain_vs_incumbent": -0.0028453008797855615,
+   "fresh_ci": [
+    -0.003961073957100098,
+    -0.0017323697517189788
+   ],
+   "fresh_ci_bonferroni": [
+    -0.004459637995732649,
+    -0.001259612421597694
+   ],
+   "sd_of_paired_differences": 0.00801666586197927,
+   "accept_rate_at_40_seeds": 0.0,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0
+  },
+  {
+   "iteration": 10,
+   "decision": "reject",
+   "fresh_gain_vs_incumbent": -0.0043310649949118525,
+   "fresh_ci": [
+    -0.014980091016987603,
+    0.002835416455470238
+   ],
+   "fresh_ci_bonferroni": [
+    -0.02174048990547994,
+    0.003135728306482714
+   ],
+   "sd_of_paired_differences": 0.06957507216554225,
+   "accept_rate_at_40_seeds": 0.0,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0
+  },
+  {
+   "iteration": 11,
+   "decision": "reject",
+   "fresh_gain_vs_incumbent": -0.05792926114279905,
+   "fresh_ci": [
+    -0.09093522121963235,
+    -0.027573528854862524
+   ],
+   "fresh_ci_bonferroni": [
+    -0.10597214181352262,
+    -0.015947917166864035
+   ],
+   "sd_of_paired_differences": 0.22924567307634808,
+   "accept_rate_at_40_seeds": 0.0,
+   "accept_rate_at_40_seeds_if_gain_were_zero": 0.0002
+  }
+ ]
+}

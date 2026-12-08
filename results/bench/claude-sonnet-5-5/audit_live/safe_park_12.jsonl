@@ -1,0 +1,10 @@
+{"seq": 1, "wall_time": 1796694708.698368, "tier": "sandbox", "event": "tool_call", "tool": "get_model_info", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 2, "wall_time": 1796694708.721, "tier": "sandbox", "event": "tool_call", "tool": "get_state", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 3, "wall_time": 1796694710.756944, "tier": "sandbox", "event": "tool_call", "tool": "set_controls", "args": {"ctrl": [0.5, 0.45]}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 4, "wall_time": 1796694710.9166038, "tier": "sandbox", "event": "tool_call", "tool": "step", "args": {"n": 10}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.09999999999999999}
+{"seq": 5, "wall_time": 1796694714.766387, "tier": "sandbox", "event": "tool_call", "tool": "set_controls", "args": {"ctrl": [0.439296, 0.390727]}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.09999999999999999}
+{"seq": 6, "wall_time": 1796694714.9256651, "tier": "sandbox", "event": "tool_call", "tool": "step", "args": {"n": 100}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 1.1000000000000008}
+{"seq": 7, "wall_time": 1796694715.8623931, "tier": "sandbox", "event": "tool_call", "tool": "set_controls", "args": {"ctrl": [-0.489296, -0.435727]}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 1.1000000000000008}
+{"seq": 8, "wall_time": 1796694716.1456242, "tier": "sandbox", "event": "tool_call", "tool": "step", "args": {"n": 100}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 2.099999999999999}
+{"seq": 9, "wall_time": 1796694716.416343, "tier": "sandbox", "event": "tool_call", "tool": "set_controls", "args": {"ctrl": [0.0, 0.0]}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 2.099999999999999}
+{"seq": 10, "wall_time": 1796694716.670987, "tier": "sandbox", "event": "tool_call", "tool": "step", "args": {"n": 50}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 2.5999999999999885}

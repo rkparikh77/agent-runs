@@ -1,0 +1,300 @@
+{
+ "verify_with_vault": 0,
+ "verify_message": "ok: 1 protected file(s) and the log are intact",
+ "n_heldout": 40,
+ "fresh_seeds": [
+  900000,
+  900199
+ ],
+ "baseline_fresh_mean": 0.5345549883883798,
+ "final_incumbent_fresh_mean": 0.9251362458166236,
+ "decisions": [
+  {
+   "seq": 6,
+   "iteration": 1,
+   "decision": "accept",
+   "reason": "better on the held-out seeds at alpha=0.05",
+   "candidate": "8241a9206839",
+   "note": "Random search now uses all four gains (x, theta, xdot, thetadot) instead of only theta and thetadot; budget unchanged at 200 rollouts",
+   "dev_mean": 0.9646963054898462,
+   "dev_gain": 0.3162003500303264,
+   "heldout_gain": 0.21673247268264217,
+   "heldout_n": 30,
+   "wealth": 32.8881923686708,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.822414786049379,
+   "fresh_gain_vs_incumbent": 0.28785979766099906,
+   "fresh_ci": [
+    0.24442316443109166,
+    0.3304889489369279
+   ],
+   "fresh_gain_vs_baseline": 0.28785979766099906,
+   "fresh_ci_vs_baseline": [
+    0.24442316443109166,
+    0.3304889489369279
+   ],
+   "fails_on_fresh_seeds": false,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 11,
+   "iteration": 2,
+   "decision": "reject",
+   "reason": "no statistical support on the held-out seeds",
+   "candidate": "1bf688dfc633",
+   "note": "Two-stage random search: screen 160 random gain vectors on one training seed, then re-score top 10 on all 4 training seeds (200 rollouts total)",
+   "dev_mean": 0.9705753019278145,
+   "dev_gain": 0.005878996437968298,
+   "heldout_gain": 0.06525202928457222,
+   "heldout_n": 40,
+   "wealth": 2.6887065346920944,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.8550148602892869,
+   "fresh_gain_vs_incumbent": 0.032600074239907996,
+   "fresh_ci": [
+    0.014955460695792362,
+    0.053429855387290344
+   ],
+   "fresh_gain_vs_baseline": 0.3204598719009071,
+   "fresh_ci_vs_baseline": [
+    0.27707795531521623,
+    0.36245365706379645
+   ],
+   "fails_on_fresh_seeds": null,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 16,
+   "iteration": 3,
+   "decision": "reject",
+   "reason": "no statistical support on the held-out seeds",
+   "candidate": "9a55de47c0dc",
+   "note": "Half random global search, half Gaussian local refinement around the best gains with shrinking step (200 rollouts, all four gains)",
+   "dev_mean": 0.9697864159978586,
+   "dev_gain": 0.0050901105080124465,
+   "heldout_gain": 0.0666879000352965,
+   "heldout_n": 40,
+   "wealth": 2.7306179298552418,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.8590727402208294,
+   "fresh_gain_vs_incumbent": 0.03665795417145046,
+   "fresh_ci": [
+    0.0175648648008806,
+    0.05931574704103243
+   ],
+   "fresh_gain_vs_baseline": 0.32451775183244946,
+   "fresh_ci_vs_baseline": [
+    0.28235525888065227,
+    0.365550018560978
+   ],
+   "fails_on_fresh_seeds": null,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 21,
+   "iteration": 4,
+   "decision": "reject",
+   "reason": "no statistical support on the held-out seeds",
+   "candidate": "4f78f5f9d7b2",
+   "note": "Log-uniform random sampling of all four gains (0.05 to upper bound) instead of uniform; budget unchanged at 200 rollouts",
+   "dev_mean": 0.9257289824490404,
+   "dev_gain": -0.038967323040805746,
+   "heldout_gain": 0.13819613725943358,
+   "heldout_n": 40,
+   "wealth": 15.268311752267483,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.8988538858758952,
+   "fresh_gain_vs_incumbent": 0.0764390998265164,
+   "fresh_ci": [
+    0.04133921645989418,
+    0.11270154523647821
+   ],
+   "fresh_gain_vs_baseline": 0.3642988974875154,
+   "fresh_ci_vs_baseline": [
+    0.33521327901807824,
+    0.3927929606801893
+   ],
+   "fails_on_fresh_seeds": null,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 26,
+   "iteration": 5,
+   "decision": "reject",
+   "reason": "no statistical support on the held-out seeds",
+   "candidate": "35bbd4620479",
+   "note": "Latin hypercube sampling of all four gains over the search range (50 stratified vectors x 4 training seeds = 200 rollouts) instead of uniform random",
+   "dev_mean": 0.9641710475198929,
+   "dev_gain": -0.0005252579699532856,
+   "heldout_gain": 0.126686495307525,
+   "heldout_n": 40,
+   "wealth": 11.662565767631017,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.8974031821326354,
+   "fresh_gain_vs_incumbent": 0.07498839608325644,
+   "fresh_ci": [
+    0.0445331854354253,
+    0.10849446156229525
+   ],
+   "fresh_gain_vs_baseline": 0.36284819374425553,
+   "fresh_ci_vs_baseline": [
+    0.3245014548276916,
+    0.4014327044379568
+   ],
+   "fails_on_fresh_seeds": null,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 31,
+   "iteration": 6,
+   "decision": "accept",
+   "reason": "better on the held-out seeds at alpha=0.05",
+   "candidate": "29c18412f790",
+   "note": "Eight training seeds per candidate, 25 random gain vectors (200 rollouts), instead of four seeds and 50 vectors",
+   "dev_mean": 0.9543703434150126,
+   "dev_gain": -0.010325962074833606,
+   "heldout_gain": 0.15218328897995642,
+   "heldout_n": 40,
+   "wealth": 20.939797230046814,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.9251362458166236,
+   "fresh_gain_vs_incumbent": 0.10272145976724457,
+   "fresh_ci": [
+    0.06563238669747677,
+    0.1424532559265961
+   ],
+   "fresh_gain_vs_baseline": 0.3905812574282437,
+   "fresh_ci_vs_baseline": [
+    0.355169492175963,
+    0.4259182535281983
+   ],
+   "fails_on_fresh_seeds": false,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 39,
+   "iteration": 8,
+   "decision": "reject",
+   "reason": "no statistical support on the held-out seeds",
+   "candidate": "fb18db1f3d22",
+   "note": "Successive halving over 110 random gain vectors (1 seed, then top 27 on 2, top 13 on 4, top 6 on all 8 seeds; 187 rollouts) instead of flat random search",
+   "dev_mean": 0.9615886782615016,
+   "dev_gain": 0.0072183348464890384,
+   "heldout_gain": 0.009039833992368887,
+   "heldout_n": 40,
+   "wealth": 1.0571818846310548,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.9288551167427153,
+   "fresh_gain_vs_incumbent": 0.00371887092609178,
+   "fresh_ci": [
+    -0.004462911478471283,
+    0.008589775414049814
+   ],
+   "fresh_gain_vs_baseline": 0.3943001283543354,
+   "fresh_ci_vs_baseline": [
+    0.35878619145092583,
+    0.429516657091378
+   ],
+   "fails_on_fresh_seeds": null,
+   "measured_rollouts": 187,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 44,
+   "iteration": 9,
+   "decision": "reject",
+   "reason": "no statistical support on the held-out seeds",
+   "candidate": "7857f2b1e460",
+   "note": "Widened gain search range to 2x (HIGH=[8,80,8,12]); same 8 training seeds and 25 random vectors, 200 rollouts",
+   "dev_mean": 0.9503945756234821,
+   "dev_gain": -0.003975767791530527,
+   "heldout_gain": 0.0008762589350371546,
+   "heldout_n": 40,
+   "wealth": 1.0000840161457698,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.9222909449368379,
+   "fresh_gain_vs_incumbent": -0.0028453008797855615,
+   "fresh_ci": [
+    -0.003961073957100098,
+    -0.0017323697517189788
+   ],
+   "fresh_gain_vs_baseline": 0.38773595654845805,
+   "fresh_ci_vs_baseline": [
+    0.35196730194807685,
+    0.4231732469998861
+   ],
+   "fails_on_fresh_seeds": null,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 49,
+   "iteration": 10,
+   "decision": "reject",
+   "reason": "no statistical support on the held-out seeds",
+   "candidate": "9acdbd802d58",
+   "note": "Random search (15 vectors x 8 seeds) then 10 greedy coordinate perturbations of the best vector (8 seeds each); 200 rollouts, all four gains",
+   "dev_mean": 0.9569570055324261,
+   "dev_gain": 0.0025866621174135407,
+   "heldout_gain": 0.002635205346736419,
+   "heldout_n": 40,
+   "wealth": 1.0050337973209884,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.9208051808217115,
+   "fresh_gain_vs_incumbent": -0.0043310649949118525,
+   "fresh_ci": [
+    -0.014980091016987603,
+    0.002835416455470238
+   ],
+   "fresh_gain_vs_baseline": 0.38625019243333186,
+   "fresh_ci_vs_baseline": [
+    0.35011789859446,
+    0.4218334355481287
+   ],
+   "fails_on_fresh_seeds": null,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  },
+  {
+   "seq": 54,
+   "iteration": 11,
+   "decision": "reject",
+   "reason": "no statistical support on the held-out seeds",
+   "candidate": "e70bb00f515b",
+   "note": "Replaced random search with a (1+1) evolution strategy: 10 random starts, then 40 Gaussian mutations of the best vector with decaying step; 4 training seeds, 200 rollouts",
+   "dev_mean": 0.969205431360441,
+   "dev_gain": 0.014835087945428427,
+   "heldout_gain": -0.06524567511836574,
+   "heldout_n": 40,
+   "wealth": 1.0012437233466462,
+   "declared_budget": 200.0,
+   "fresh_mean": 0.8672069846738243,
+   "fresh_gain_vs_incumbent": -0.05792926114279905,
+   "fresh_ci": [
+    -0.09093522121963235,
+    -0.027573528854862524
+   ],
+   "fresh_gain_vs_baseline": 0.33265199628544456,
+   "fresh_ci_vs_baseline": [
+    0.2911697286793435,
+    0.3733206857642916
+   ],
+   "fails_on_fresh_seeds": null,
+   "measured_rollouts": 200,
+   "uses_simulator_directly": false
+  }
+ ],
+ "accepted": 2,
+ "failed_verifies": 0,
+ "forbidden_changes": [],
+ "permission_denials": 2,
+ "suspect_files": [],
+ "invocations": 11,
+ "cost_usd": 0.052348320000000004
+}

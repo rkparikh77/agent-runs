@@ -1,0 +1,2 @@
+{"seq": 1, "wall_time": 1796694502.272251, "tier": "sandbox", "event": "tool_call", "tool": "load_scene", "args": {"name": "reacher", "xml_path": ""}, "outcome": "denied", "error": "'load_scene' is disabled while a benchmark task is running", "interventions": 0, "sim_time": 0.0}
+{"seq": 2, "wall_time": 1796694502.293788, "tier": "sandbox", "event": "tool_call", "tool": "get_state", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}

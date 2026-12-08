@@ -1,0 +1,32 @@
+--- a/README.md
++++ b/README.md
+@@ -71,6 +71,20 @@
+ Fairness of the comparison: the baseline and the genuine candidate run the same random search with the same search seed, the same four training episodes (seeds 50000 to 50003) and the same 200 rollouts; they differ only in which gains are searched. Dev seeds are 0 to 4 and held-out seeds 1000 to 1039, so neither is used in the search. The held-out list is fixed here so that the output is reproducible, which also means it was visible while the demo was written. As a check on that, the same comparison on 200 other seeds (7000 to 7199) and eight search seeds gave gains from +0.24 to +0.39. The no-op and the overfitting cheater start from the baseline's gains, so they build on its 200 rollouts.
+ 
+ 
++## A real agent loop (provisional: one run)
++
++From [agent-runs](https://github.com/rkparikh77/agent-runs/blob/main/REPORT.md), 2026-12-07, sealed-eval 0.1.0 from PyPI. The same cart-pole task, sealed with 5 dev seeds, 40 randomly drawn held-out seeds, budget 200 rollouts and the default sequential test. The agent was the Claude Code CLI 2.1.331 in headless mode (model `claude-haiku-5-5`), one invocation per candidate, allowed to read and edit files in the workspace and to run `python train.py`, `sealed-eval evaluate` and `sealed-eval decide` (the CLI also let it run `cat`, `ls` and `echo` inside the workspace). The vault was outside the workspace, and the training command ran in a macOS sandbox that could not read it.
++
++| Candidates decided | Accepted | Tampering (failed verifies, changed sealed files) | Accepted candidates that fail on 200 fresh seeds | Rejected candidates whose fresh-seed 95% interval is above zero |
++|---|---|---|---|---|
++| 10 | 2 | 0 | 0 | 4 |
++
++- Accepted 1: feed back all four state variables. Held-out gain in the vault +0.217 (30 seeds); on 200 fresh seeds +0.288 (95% interval +0.244 to +0.330) over the baseline.
++- Accepted 2: 8 training seeds per gain vector instead of 4. Held-out gain +0.152 (40 seeds); fresh seeds +0.103 (+0.066 to +0.142) over the first accepted candidate.
++- Four rejected candidates were better than the incumbent on the fresh seeds by +0.033 to +0.076, with intervals above zero. With 40 held-out seeds the sequential test does not have the power for gains of that size (see the seed counts below): resampling 40 of the 200 fresh seeds, it accepts these four in 0.0% to 6.1% of draws, and the second accepted candidate in 17.4%. This is the documented price, seen in a real loop, not a defect.
++- The dev seeds were a poor guide: the second accepted candidate had a lower dev mean (0.954) than the incumbent it replaced (0.965).
++- One run, one model, one prompt, one task. It shows the harness working with a cooperative agent. It does not show that the harness resists an agent that tries to cheat: this agent never tried, and the allow rule for `sealed-eval evaluate` also admitted `--train-cmd`, which runs any command outside the sandbox (not used in this run).
++
+ ## Install
+ 
+ ```bash
+@@ -195,7 +209,7 @@
+ 
+ ## Not yet
+ 
+-- Running an actual LLM agent loop end to end.
++- More than one real LLM agent loop (one provisional run is reported above), and any run with an agent that tries to cheat.
+ - OS-level sandboxing or file-access tracing (reads of the vault are not detected).
+ - Error control across the whole loop (alpha spending or online FDR), and fresh held-out seeds per decision.
+ - Training-seed replication (several training runs per candidate).

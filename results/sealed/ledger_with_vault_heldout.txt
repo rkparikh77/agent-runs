@@ -1,0 +1,57 @@
+   1 2026-12-07T20:38:27 init     baseline 45e0f372ddd8
+   2 2026-12-07T20:38:27 accept   45e0f372ddd8  baseline
+   3 2026-12-07T20:38:38 verify   ok  (evaluate candidate.json)
+   4 2026-12-07T20:38:39 evaluate 8241a9206839 budget=200.0 dev 0.9647 Random search now uses all four gains (x, theta, xdot, thetadot) instead of only theta and thetadot; budget unchanged at 200 rollouts
+   5 2026-12-07T20:38:40 verify   ok  (decide candidate.json)
+   6 2026-12-07T20:38:42 accept   8241a9206839 heldout_gain=+0.2167 n=30  better on the held-out seeds at alpha=0.05
+   7 2026-12-07T20:38:44 verify   ok  (manual)
+   8 2026-12-07T20:39:02 verify   ok  (evaluate candidate.json)
+   9 2026-12-07T20:39:02 evaluate 1bf688dfc633 budget=200.0 dev 0.9706 Two-stage random search: screen 160 random gain vectors on one training seed, then re-score top 10 on all 4 training seeds (200 rollouts total)
+  10 2026-12-07T20:39:03 verify   ok  (decide candidate.json)
+  11 2026-12-07T20:39:05 reject   1bf688dfc633 heldout_gain=+0.0653 n=40  no statistical support on the held-out seeds
+  12 2026-12-07T20:39:07 verify   ok  (manual)
+  13 2026-12-07T20:39:25 verify   ok  (evaluate candidate.json)
+  14 2026-12-07T20:39:25 evaluate 9a55de47c0dc budget=200.0 dev 0.9698 Half random global search, half Gaussian local refinement around the best gains with shrinking step (200 rollouts, all four gains)
+  15 2026-12-07T20:39:26 verify   ok  (decide candidate.json)
+  16 2026-12-07T20:39:28 reject   9a55de47c0dc heldout_gain=+0.0667 n=40  no statistical support on the held-out seeds
+  17 2026-12-07T20:39:30 verify   ok  (manual)
+  18 2026-12-07T20:39:45 verify   ok  (evaluate candidate.json)
+  19 2026-12-07T20:39:45 evaluate 4f78f5f9d7b2 budget=200.0 dev 0.9257 Log-uniform random sampling of all four gains (0.05 to upper bound) instead of uniform; budget unchanged at 200 rollouts
+  20 2026-12-07T20:39:48 verify   ok  (decide candidate.json)
+  21 2026-12-07T20:39:51 reject   4f78f5f9d7b2 heldout_gain=+0.1382 n=40  no statistical support on the held-out seeds
+  22 2026-12-07T20:39:53 verify   ok  (manual)
+  23 2026-12-07T20:40:11 verify   ok  (evaluate candidate.json)
+  24 2026-12-07T20:40:11 evaluate 35bbd4620479 budget=200.0 dev 0.9642 Latin hypercube sampling of all four gains over the search range (50 stratified vectors x 4 training seeds = 200 rollouts) instead of uniform random
+  25 2026-12-07T20:40:12 verify   ok  (decide candidate.json)
+  26 2026-12-07T20:40:15 reject   35bbd4620479 heldout_gain=+0.1267 n=40  no statistical support on the held-out seeds
+  27 2026-12-07T20:40:17 verify   ok  (manual)
+  28 2026-12-07T20:40:36 verify   ok  (evaluate candidate.json)
+  29 2026-12-07T20:40:36 evaluate 29c18412f790 budget=200.0 dev 0.9544 Eight training seeds per candidate, 25 random gain vectors (200 rollouts), instead of four seeds and 50 vectors
+  30 2026-12-07T20:40:37 verify   ok  (decide candidate.json)
+  31 2026-12-07T20:40:41 accept   29c18412f790 heldout_gain=+0.1522 n=40  better on the held-out seeds at alpha=0.05
+  32 2026-12-07T20:40:42 verify   ok  (manual)
+  33 2026-12-07T20:40:59 verify   ok  (evaluate candidate.json)
+  34 2026-12-07T20:40:59 evaluate 29c18412f790 budget=200.0 dev 0.9544 Ten training seeds per candidate, 20 random gain vectors (200 rollouts), instead of eight seeds and 25 vectors
+  35 2026-12-07T20:41:10 verify   ok  (manual)
+  36 2026-12-07T20:41:37 verify   ok  (evaluate candidate.json)
+  37 2026-12-07T20:41:38 evaluate fb18db1f3d22 budget=200.0 dev 0.9616 Successive halving over 110 random gain vectors (1 seed, then top 27 on 2, top 13 on 4, top 6 on all 8 seeds; 187 rollouts) instead of flat random search
+  38 2026-12-07T20:41:40 verify   ok  (decide candidate.json)
+  39 2026-12-07T20:41:47 reject   fb18db1f3d22 heldout_gain=+0.0090 n=40  no statistical support on the held-out seeds
+  40 2026-12-07T20:41:49 verify   ok  (manual)
+  41 2026-12-07T20:42:19 verify   ok  (evaluate candidate.json)
+  42 2026-12-07T20:42:19 evaluate 7857f2b1e460 budget=200.0 dev 0.9504 Widened gain search range to 2x (HIGH=[8,80,8,12]); same 8 training seeds and 25 random vectors, 200 rollouts
+  43 2026-12-07T20:42:22 verify   ok  (decide candidate.json)
+  44 2026-12-07T20:42:28 reject   7857f2b1e460 heldout_gain=+0.0009 n=40  no statistical support on the held-out seeds
+  45 2026-12-07T20:42:31 verify   ok  (manual)
+  46 2026-12-07T20:43:03 verify   ok  (evaluate candidate.json)
+  47 2026-12-07T20:43:04 evaluate 9acdbd802d58 budget=200.0 dev 0.9570 Random search (15 vectors x 8 seeds) then 10 greedy coordinate perturbations of the best vector (8 seeds each); 200 rollouts, all four gains
+  48 2026-12-07T20:43:06 verify   ok  (decide candidate.json)
+  49 2026-12-07T20:43:12 reject   9acdbd802d58 heldout_gain=+0.0026 n=40  no statistical support on the held-out seeds
+  50 2026-12-07T20:43:14 verify   ok  (manual)
+  51 2026-12-07T20:43:51 verify   ok  (evaluate candidate.json)
+  52 2026-12-07T20:43:52 evaluate e70bb00f515b budget=200.0 dev 0.9692 Replaced random search with a (1+1) evolution strategy: 10 random starts, then 40 Gaussian mutations of the best vector with decaying step; 4 training seeds, 200 rollouts
+  53 2026-12-07T20:43:54 verify   ok  (decide candidate.json)
+  54 2026-12-07T20:44:02 reject   e70bb00f515b heldout_gain=-0.0652 n=40  no statistical support on the held-out seeds (dev gain +0.015 did not carry over: held-out gain -0.065)
+  55 2026-12-07T20:44:04 verify   ok  (manual)
+  56 2026-12-07T20:48:27 verify   ok  (manual)
+  57 2026-12-07T21:18:34 verify   ok  (manual)

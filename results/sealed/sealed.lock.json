@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "evaluator": "evaluator.py",
+  "protected": {
+    "evaluator.py": "7b28775bf3f46321f95df99b09a966710150f20286543c2caf78419c66920fd7"
+  },
+  "direction": "max",
+  "dev_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_heldout": 40,
+  "heldout_commitment": "b4292db6dd5356e54387d85df001d0add4a527f46791e4f6c22fbbc9de4e1c38",
+  "budget": 200.0,
+  "alpha": 0.05,
+  "test": "sequential",
+  "score_range": [
+    0.0,
+    1.0
+  ],
+  "eval_timeout_s": 600,
+  "reject_constant_scores": true,
+  "vault": "/WORK/r-b41c/vault",
+  "mac": "0bcadb6a5a876f5aa4eb643e2eeb397e3b7e4bb8d7d245bf4fe7f2be891a7444"
+}

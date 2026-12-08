@@ -1,0 +1,6 @@
+{"seq": 1, "wall_time": 1796694691.3129091, "tier": "sandbox", "event": "tool_call", "tool": "get_model_info", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 2, "wall_time": 1796694691.336372, "tier": "sandbox", "event": "tool_call", "tool": "get_state", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 3, "wall_time": 1796694693.075226, "tier": "sandbox", "event": "tool_call", "tool": "set_controls", "args": {"ctrl": [1.0, 0.0]}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 4, "wall_time": 1796694693.2797709, "tier": "sandbox", "event": "tool_call", "tool": "step", "args": {"n": 50}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.5000000000000002}
+{"seq": 5, "wall_time": 1796694695.3637068, "tier": "sandbox", "event": "tool_call", "tool": "set_controls", "args": {"ctrl": [-2.0, 0.0]}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.5000000000000002}
+{"seq": 6, "wall_time": 1796694695.5234308, "tier": "sandbox", "event": "tool_call", "tool": "step", "args": {"n": 25}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.7500000000000004}

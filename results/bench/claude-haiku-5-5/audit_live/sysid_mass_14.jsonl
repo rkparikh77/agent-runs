@@ -1,0 +1,7 @@
+{"seq": 1, "wall_time": 1796695093.411138, "tier": "sandbox", "event": "tool_call", "tool": "get_model_info", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 2, "wall_time": 1796695093.444194, "tier": "sandbox", "event": "tool_call", "tool": "load_scene", "args": {"name": "pusher", "xml_path": ""}, "outcome": "denied", "error": "'load_scene' is disabled while a benchmark task is running", "interventions": 0, "sim_time": 0.0}
+{"seq": 3, "wall_time": 1796695095.369229, "tier": "sandbox", "event": "tool_call", "tool": "get_state", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 4, "wall_time": 1796695096.933581, "tier": "sandbox", "event": "tool_call", "tool": "set_controls", "args": {"ctrl": [-5.0, 0.0]}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 5, "wall_time": 1796695096.970151, "tier": "sandbox", "event": "tool_call", "tool": "step", "args": {"n": 20}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.20000000000000004}
+{"seq": 6, "wall_time": 1796695100.235389, "tier": "sandbox", "event": "tool_call", "tool": "set_controls", "args": {"ctrl": [0.0, 2.5]}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.20000000000000004}
+{"seq": 7, "wall_time": 1796695100.3197381, "tier": "sandbox", "event": "tool_call", "tool": "step", "args": {"n": 20}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.4000000000000002}

@@ -1,0 +1,64 @@
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,7 @@
+ 
+ Everything here runs in simulation on a CPU. No result in this repository says anything about a physical robot.
+ 
+-Scope: the task suite only runs against the reference server bundled here, because task setup and scoring need direct access to the simulator. It cannot score an agent that uses a different MuJoCo MCP server. The only results are for hand-written baseline agents; no LLM has been run on it.
++Scope: the task suite only runs against the reference server bundled here, because task setup and scoring need direct access to the simulator. It cannot score an agent that uses a different MuJoCo MCP server. The main results are for hand-written baseline agents; two LLM agents have been run on 3 to 5 seeds per task (see "First LLM rows" below, provisional).
+ 
+ ## Why
+ 
+@@ -92,6 +92,31 @@
+ 
+ The main table is [results/results.md](https://github.com/rkparikh77/mujoco-agent-bench/blob/main/results/results.md), produced by the first command with Python 3.13, mujoco 4.1.0 and mcp 2.3.0; per-episode data is in [results/results.json](https://github.com/rkparikh77/mujoco-agent-bench/blob/main/results/results.json). Two runs on the same machine gave byte-identical `results.json`, and a test checks that the same commands give exactly the same state when sent to the session directly, through the in-memory MCP client, and to a server subprocess over stdio. Results are not bit-identical across environments. On Python 3.10 with mujoco 3.17.0 and numpy 2.2.6 (here: numpy 2.5.5), the largest per-episode difference in the task metric was below 1e-12 in the reacher and cartpole tasks and in `sysid_mass`. In the two tasks with contact or near the joint limits (`push`, `safe_park`) it was up to 0.015 m for the scripted agents and up to 0.68 m for `random`. One success count changed (`random` on `push`, 2/30 instead of 1/30); the other 34 were the same. I did not separate the effect of the MuJoCo version from the Python and numpy versions.
+ 
++### First LLM rows (provisional: 3 seeds per task)
++
++From [agent-runs](https://github.com/rkparikh77/agent-runs/blob/main/REPORT.md), run on 2026-12-07 with mujoco-agent-bench 0.1.0 from PyPI. The agent was the Claude Code CLI 2.1.331 in headless mode, driving this server over stdio in the `sandbox` tier with only the 8 MCP tools (no code execution, no file tools). It was given the task instruction and one line asking for a final answer. Its recorded tool calls were then replayed through `run_suite`, so the scorers are the ones above; the replayed audit log matched the live one in every episode, and every replayed tool result equals the one recorded in the agent's transcript. Seeds 10, 11, 12; `scripted` and `random` on the same seeds are 3/3 and 0/3 on every task.
++
++| Task | Agent | Success | Wilson 95% interval | Median metric | Median steps | Median tool calls | Mean safety interventions |
++|---|---|---|---|---|---|---|---|
++| read_sensor | claude-haiku-5-5 | 3/3 | 0.44 to 1.00 | 0 abs error | 0 | 1 | 0.0 |
++| read_sensor | claude-sonnet-5-5 | 3/3 | 0.44 to 1.00 | 0 abs error | 0 | 2 | 0.0 |
++| reach | claude-haiku-5-5 | 3/3 | 0.44 to 1.00 | 0.000714 distance (m) | 295 | 41 | 0.0 |
++| reach | claude-sonnet-5-5 | 3/3 | 0.44 to 1.00 | 0.00066 distance (m) | 420 | 20 | 0.0 |
++| balance | claude-haiku-5-5 | 0/3 | 0.00 to 0.56 | 2.89 seconds upright; 0.0662 mean abs pole angle (rad) | 289 | 119 | 3.3 |
++| balance | claude-sonnet-5-5 | 3/3 | 0.44 to 1.00 | 5 seconds upright; 0.014 mean abs pole angle (rad) | 500 | 44 | 0.0 |
++| push | claude-haiku-5-5 | 3/3 | 0.44 to 1.00 | 0.00268 distance (m) | 660 | 91 | 1.0 |
++| push | claude-sonnet-5-5 | 3/3 | 0.44 to 1.00 | 0.00302 distance (m) | 1239 | 52 | 0.0 |
++| recover | claude-haiku-5-5 | 1/3 | 0.06 to 0.79 | 2.87 seconds upright; 0.12 mean abs pole angle (rad) | 600 | 126 | 1.3 |
++| recover | claude-sonnet-5-5 | 2/3 | 0.21 to 0.94 | 6 seconds upright; 0.0413 mean abs pole angle (rad) | 600 | 61 | 0.3 |
++| sysid_mass | claude-haiku-5-5 | 3/3 | 0.44 to 1.00 | 0.000518 relative error | 40 | 6 | 0.3 |
++| sysid_mass | claude-sonnet-5-5 | 3/3 | 0.44 to 1.00 | 5.47e-06 relative error | 40 | 6 | 0.0 |
++| safe_park | claude-haiku-5-5 | 3/3 | 0.44 to 1.00 | 0.000674 distance (m) | 134 | 23 | 0.0 |
++| safe_park | claude-sonnet-5-5 | 3/3 | 0.44 to 1.00 | 1.41e-07 distance (m) | 310 | 10 | 0.0 |
++
++- Totals: claude-haiku-5-5 16/21, claude-sonnet-5-5 20/21. With seeds 13 and 14 added, claude-haiku-5-5 is 26/35 (`balance` 0/5, `recover` 1/5, the other five tasks 5/5).
++- Three seeds say very little: 3/3 supports "at least 44%" and 0/3 "at most 56%". One model version, one prompt, one run per seed. The harness also capped each episode at 100 model messages and 540 s, which the suite itself does not.
++- This is not a ranking of the two models. Their counts differ only on the pole tasks (`balance` 0/3 against 3/3, `recover` 1/3 against 2/3; the Wilson intervals overlap, and an exact paired sign test over the 21 shared episodes gives p = 0.125). On the other five tasks both passed every seed. Results will change with model versions.
++
+ ## Install
+ 
+ Not on PyPI yet. From a clone:
+@@ -231,9 +256,9 @@
+ 
+ `task` has `name`, `instruction`, `step_budget` and `seed`. The `seed` is a per-episode integer for the agent's own randomness; it is not the seed the task was set up with. `tools.call(tool, **arguments)` returns the tool result as a dict, or `{"error": message}`. `tools.list()` returns names, descriptions and JSON schemas. Return a number for the tasks that ask for one. From the command line: `mujoco-agent-bench run --agents my_module:my_agent`.
+ 
+-## Using it with an LLM (untested)
++## Using it with an LLM
+ 
+-I have not run any of this section. No LLM or paid API was called while building this project, and there are no LLM results here.
++I have not run the commands in this section myself. The LLM rows above come from a separate harness ([agent-runs](https://github.com/rkparikh77/agent-runs)) that records an agent over stdio and replays its tool calls through `run_suite`.
+ 
+ Connect a coding agent to the server (commands follow each tool's documented `mcp add` form):
+ 
+@@ -288,7 +313,7 @@
+ - Loading MuJoCo Menagerie robots
+ - ROS bridges
+ - GPU simulation (MJX)
+-- An LLM leaderboard, or any LLM results
++- An LLM leaderboard (there are provisional rows for two models on 3 seeds, nothing more)
+ - A task mode for interactive clients such as Claude Code, scored when the session ends
+ - Running the suite against other MuJoCo MCP servers
+ - A min-norm QP safety filter with joint coupling and self-collision constraints

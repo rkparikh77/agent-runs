@@ -1,0 +1,2 @@
+{"seq": 1, "wall_time": 1796693608.9857512, "tier": "sandbox", "event": "tool_call", "tool": "get_state", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
+{"seq": 2, "wall_time": 1796693609.021919, "tier": "sandbox", "event": "tool_call", "tool": "list_scenes", "args": {}, "outcome": "ok", "error": null, "interventions": 0, "sim_time": 0.0}
